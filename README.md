@@ -9,18 +9,18 @@
 
 ### **Send anything over Wi-Fi in seconds. Manage every file like a pro.**
 
-A feather-light (**1.59 MB**) Android app that combines **blazing-fast offline Wi-Fi file sharing** with a **full-screen Pro File Manager** — built for Android phones, tablets, and Android TV.
+A feather-light (**1.60 MB**) Android app that combines **blazing-fast offline Wi-Fi file sharing** with a **full-screen Pro File Manager** — built for Android phones, tablets, and Android TV.
 
 <p>
-  <a href="https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.0.apk">
-    <img src="https://img.shields.io/badge/Download%20APK-v1.0%20(1.59%20MB)-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download SwiftShere APK" />
+  <a href="https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.1.apk">
+    <img src="https://img.shields.io/badge/Download%20APK-v1.1%20(1.60%20MB)-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download SwiftShere APK" />
   </a>
   <a href="https://github.com/shadowblazeFX/SwiftShere/releases">
     <img src="https://img.shields.io/badge/All%20Releases-View%20Downloads-0F172A?style=for-the-badge" alt="All Releases" />
   </a>
 </p>
 
-![Size](https://img.shields.io/badge/App%20Size-1.59%20MB-10B981?style=flat-square)
+![Size](https://img.shields.io/badge/App%20Size-1.60%20MB-10B981?style=flat-square)
 ![Offline](https://img.shields.io/badge/100%25-Offline%20Wi--Fi-2563EB?style=flat-square)
 ![Devices](https://img.shields.io/badge/Android-Phone%20%C2%B7%20Tablet%20%C2%B7%20TV-6366F1?style=flat-square)
 ![Privacy](https://img.shields.io/badge/Ads%20%26%20Trackers-Zero-059669?style=flat-square)
@@ -40,7 +40,7 @@ Most sharing apps are bloated, covered in ads, slow to open, and force you to ju
 | **Full-Screen Pro File Manager** | Switch between **Internal Storage, SD Card, and USB OTG drives** in one tap, with an always-visible clickable path bar and crisp file icons. |
 | **Built-In ZIP & Archive Power** | Peek inside `.zip`, `.apk`, and `.jar` archives without extracting, extract right where you are or into a clean subfolder, or compress files into `.zip` with 4 compression levels. |
 | **Made for Android TV & Remotes** | Every single button, list, folder, and setting works smoothly with a **TV remote D-Pad** — pair your phone to your TV in seconds with the big 6-digit Connect Code. |
-| **Tiny 1.59 MB Size & Ultra-Low RAM** | Installs in a blink, opens instantly, and runs effortlessly even on budget phones and Android TV boxes without draining battery or memory. |
+| **Tiny 1.60 MB Size & Ultra-Low RAM** | Installs in a blink, opens instantly, and runs effortlessly even on budget phones and Android TV boxes without draining battery or memory. |
 
 ---
 
@@ -67,7 +67,7 @@ Most sharing apps are bloated, covered in ads, slow to open, and force you to ju
 
 ## Get Started in 30 Seconds
 
-1. **Download** [`SwiftShere-v1.0.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.0.apk) (**1.59 MB** — universal for all Android phones, tablets & TVs).
+1. **Download** [`SwiftShere-v1.1.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.1.apk) (**1.60 MB** — universal for all Android phones, tablets & TVs).
 2. **Install & Open** SwiftShere on your device (connect to the same Wi-Fi or Hotspot as the device you're sharing with).
 3. **Tap a Nearby Device** or **Scan the QR Code** from any phone or computer browser — your files start flying immediately!
 
@@ -94,7 +94,7 @@ So the built-in File Manager can browse, organize, extract archives, and save re
 
 <div align="center">
 
-**[Download SwiftShere v1.0 (1.59 MB APK)](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.0.apk)**
+**[Download SwiftShere v1.1 (1.60 MB APK)](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.1.apk)**
 
 <br />
 
