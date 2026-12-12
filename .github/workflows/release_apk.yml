@@ -1,0 +1,185 @@
+name: Release SwiftShere APK & AAB
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag name (e.g. v1.0)'
+        required: true
+        default: 'v1.0'
+        type: string
+      publish_release:
+        description: 'Publish GitHub Release with APKs and Play Store AAB'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: "3.41.9"
+
+jobs:
+  build_and_release_swiftshere:
+    name: Build & Release SwiftShere APK & AAB
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine release tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.release_tag }}"
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          else
+            TAG="v1.0"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $TAG"
+
+      - name: Configure Android signing keystore
+        env:
+          KEY_PROPS: ${{ secrets.ANDROID_KEY_PROPERTIES }}
+          KEY_STORE: ${{ secrets.ANDROID_KEY_STORE }}
+        run: |
+          mkdir -p secrets
+          if [ -n "$KEY_PROPS" ] && [ -n "$KEY_STORE" ]; then
+            echo "Using repository signing secrets..."
+            echo "$KEY_PROPS" | base64 -di > app/android/key.properties
+            echo "$KEY_STORE" | base64 -di > secrets/android-keystore.jks
+          else
+            echo "Generating ephemeral release signing keystore (add ANDROID_KEY_STORE & ANDROID_KEY_PROPERTIES secrets for Play Store uploads)..."
+            keytool -genkeypair -v \
+              -keystore secrets/android-keystore.jks \
+              -alias swiftshere-release \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass swiftshere2026 -keypass swiftshere2026 \
+              -dname "CN=SwiftShere, OU=Mobile, O=ShadowBlazeFX, L=Cloud, S=Cloud, C=US"
+            cat <<EOF > app/android/key.properties
+          storePassword=swiftshere2026
+          keyPassword=swiftshere2026
+          keyAlias=swiftshere-release
+          storeFile=${{ github.workspace }}/secrets/android-keystore.jks
+          EOF
+          fi
+
+      - name: Configure Gradle Maven Central mirror (avoid 429)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat <<'EOI' > ~/.gradle/init.d/maven-mirror.gradle
+          def redirectCentral = { repos ->
+            def gcsUrl = "https://maven-central.storage-download.googleapis.com/maven2"
+            repos.all { repo ->
+              if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository) {
+                def u = repo.url.toString()
+                if (u.contains("repo.maven.apache.org/maven2") || u.contains("repo1.maven.org/maven2") || u.contains("jcenter.bintray.com")) {
+                  repo.url = uri(gcsUrl)
+                }
+              }
+            }
+          }
+          settingsEvaluated { settings ->
+            def drmRepos = settings.dependencyResolutionManagement.repositories
+            redirectCentral(drmRepos)
+          }
+          allprojects {
+            redirectCentral(buildscript.repositories)
+            redirectCentral(repositories)
+          }
+          EOI
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify rust-toolchain.toml
+        working-directory: packages/localsend_isolates
+        run: rustup show
+
+      - name: Install Flutter dependencies
+        working-directory: app
+        run: flutter pub get
+
+      - name: Full Dart Static Analysis (Bug Audit)
+        working-directory: app
+        run: |
+          flutter analyze lib
+          cd ../packages/localsend_isolates
+          flutter analyze lib/util/content_uri_helper.dart lib/src/task/server/file_saver.dart
+
+      - name: Build Split-per-ABI Release APKs (Ultra-Lightweight & Obfuscated)
+        working-directory: app
+        run: flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/app/outputs/symbols --tree-shake-icons
+
+      - name: Build Universal Release APK
+        working-directory: app
+        run: flutter build apk --release --obfuscate --split-debug-info=build/app/outputs/symbols --tree-shake-icons
+
+      - name: Build Google Play Store Android App Bundle (AAB)
+        working-directory: app
+        run: flutter build appbundle --release --obfuscate --split-debug-info=build/app/outputs/symbols --tree-shake-icons
+
+      - name: Package release APKs & AAB
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          mkdir -p release-artifacts
+          cp app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "release-artifacts/SwiftShere-${TAG}-arm64-v8a.apk"
+          cp app/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk "release-artifacts/SwiftShere-${TAG}-armeabi-v7a.apk"
+          cp app/build/app/outputs/flutter-apk/app-x86_64-release.apk "release-artifacts/SwiftShere-${TAG}-x86_64.apk"
+          cp app/build/app/outputs/flutter-apk/app-release.apk "release-artifacts/SwiftShere-${TAG}-universal.apk"
+          cp app/build/app/outputs/bundle/release/app-release.aab "release-artifacts/SwiftShere-${TAG}-playstore.aab"
+          ls -lh release-artifacts/
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: swiftshere-${{ steps.meta.outputs.tag }}
+          path: release-artifacts/*
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' || inputs.publish_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: SwiftShere ${{ steps.meta.outputs.tag }}
+          body: |
+            ## SwiftShere ${{ steps.meta.outputs.tag }} — Ultra-Lightweight LAN File Transfer & Full-Screen File Manager
+
+            A fast, standalone, 100% offline local Wi-Fi file transfer and full-screen file manager app for Android phones, tablets, and Android TV.
+
+            ### Highlights in ${{ steps.meta.outputs.tag }}
+            - **Maximum Size & RAM Reduction**: Stripped unused Rust WebRTC/WebSocket crates (100+ transitive crates removed), removed `wechat_assets_picker`/`photo_manager`/Glide, `local_hero`, `moform`, and `system_date_time_format`, capped image decode cache to 20 MB, and downsampled file thumbnails (`96px`).
+            - **Google Play Store Hardening**: Standalone package ID (`com.shadowblazefx.swiftshere`), stable `targetSdkVersion 36`, removed `REQUEST_INSTALL_PACKAGES` and restricted `READ_MEDIA_*` permissions, scoped legacy storage permissions, added `network_security_config.xml` and `allowBackup="false"`, and removed all external signaling servers.
+            - **Upgraded File & Folder Icons + 3-Line Filenames**: Distinct Folder, green Android APK (fixed bug where `.apk` displayed ZIP icon), ZIP/TAR archive, Image thumbnail, Video, Audio, PDF, and Document badges, plus 2–3 line wrapping so full filenames stay readable.
+            - **D-Pad Friendly Everywhere**: Crisp focus rings and smooth auto-scroll across files, grid cards, archives, Quick Categories, device tiles, and Settings for Android TV remotes.
+            - **Reorganized Settings**: Streamlined **Receive Files** (all options including Verify Checksums always shown, no hidden Advanced button), **Device & Transfer**, and **Appearance** sections.
+            - **New SwiftShere Identity**: Custom adaptive vector icon (with Material You monochrome support), Android TV banner, and QuickTile icon.
+
+            ### Downloads
+            - `SwiftShere-${{ steps.meta.outputs.tag }}-arm64-v8a.apk` — Modern 64-bit ARM phones, tablets & Android TV (**recommended**)
+            - `SwiftShere-${{ steps.meta.outputs.tag }}-armeabi-v7a.apk` — 32-bit ARM devices
+            - `SwiftShere-${{ steps.meta.outputs.tag }}-x86_64.apk` — Chromebooks, x86_64 tablets & emulators
+            - `SwiftShere-${{ steps.meta.outputs.tag }}-universal.apk` — All Android architectures combined
+            - `SwiftShere-${{ steps.meta.outputs.tag }}-playstore.aab` — Google Play Store Android App Bundle
+          files: release-artifacts/*
