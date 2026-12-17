@@ -8,18 +8,18 @@
 
 ### **Send anything over Wi-Fi in seconds. Manage every file like a pro.**
 
-A feather-light (**1.77 MB**) Android app that combines **end-to-end encrypted multi-stream Wi-Fi sharing** with a **dual-tab Pro File Manager, Encrypted ZIP, APK Extractor, and Storage Cleaner** — built for Android phones, tablets, and Android TV.
+A feather-light (**1.78 MB**) Android app that combines **end-to-end encrypted multi-stream Wi-Fi sharing** with a **dual-tab Pro File Manager, Encrypted ZIP, APK Extractor, and Storage Cleaner** — built for Android phones, tablets, and Android TV.
 
 <p>
-  <a href="https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.6.apk">
-    <img src="https://img.shields.io/badge/Download%20APK-v1.6%20(1.76%20MB)-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download SwiftShere APK" />
+  <a href="https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.7.apk">
+    <img src="https://img.shields.io/badge/Download%20APK-v1.7%20(1.78%20MB)-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download SwiftShere APK" />
   </a>
   <a href="https://github.com/shadowblazeFX/SwiftShere/releases">
     <img src="https://img.shields.io/badge/All%20Releases-View%20Downloads-0F172A?style=for-the-badge" alt="All Releases" />
   </a>
 </p>
 
-![Size](https://img.shields.io/badge/App%20Size-1.76%20MB-10B981?style=flat-square)
+![Size](https://img.shields.io/badge/App%20Size-1.78%20MB-10B981?style=flat-square)
 ![Encrypted](https://img.shields.io/badge/Encryption-AES--256--GCM-10B981?style=flat-square)
 ![Offline](https://img.shields.io/badge/100%25-Offline%20Wi--Fi-2563EB?style=flat-square)
 ![Devices](https://img.shields.io/badge/Android-Phone%20%C2%B7%20Tablet%20%C2%B7%20TV-6366F1?style=flat-square)
@@ -31,7 +31,7 @@ A feather-light (**1.77 MB**) Android app that combines **end-to-end encrypted m
 
 ## Why People Switch to SwiftShere
 
-Most sharing apps are bloated, covered in ads, slow to open, and force you through five menus just to send a single video. **SwiftShere gives you instant multi-stream Wi-Fi speed, serious privacy, and a complete pro file manager in just 1.77 MB.**
+Most sharing apps are bloated, covered in ads, slow to open, and force you through five menus just to send a single video. **SwiftShere gives you instant multi-stream Wi-Fi speed, serious privacy, and a complete pro file manager in just 1.78 MB.**
 
 | Feature | What You Get |
 | :--- | :--- |
@@ -41,13 +41,13 @@ Most sharing apps are bloated, covered in ads, slow to open, and force you throu
 | **Privacy-First Controls** | Receive Mode stays **off until you tap Receive** (or use the **Quick Settings Tile**), with **Per-File Accept Checkboxes**, **Trusted Devices Whitelist**, **Auto-Stop After Transfer**, **Anonymous Device Name**, and **Privacy Screen** (blocks screenshots & Recents). |
 | **Dual-Tab Pro File Manager** | Switch between **Internal Storage, SD Card, and USB OTG drives** across **2 live folder tabs**, filter instantly (`Images`, `Videos`, `Audio`, `APKs`, `ZIPs`, `> 50 MB`), run **Batch Rename** with live preview, and search recursively. |
 | **Encrypted ZIP, APK Extractor & Storage Cleaner** | Create and extract **password-protected ZIP archives**, share or back up **Installed Apps (APKs)** in one tap, and reclaim gigabytes with the built-in **Large File, Exact Duplicate & Empty Folder Cleaner**. |
-| **Built for Android TV & Remotes** | Automatically adapts to a sleek **left-rail sidebar navigation** on Android TV and large landscape tablets — every button, tab, and dialog works effortlessly with a TV remote D-Pad. |
+| **Built for Android TV, Streaming & Remotes** | Features a **10-foot Android TV hero layout with D-Pad zoom**, built-in **0–9 remote keypad** for pairing codes, **Direct HTTP Video/Audio Streaming (`.m3u` / VLC / Kodi)** without saving first, **Auto Subtitle Companion Bundling**, **Pinned Last TV Quick-Send**, **Smart Media Auto-Sort**, and **1-Tap Play / APK Install** prompts. |
 
 ---
 
 ## Quick Start
 
-1. **Download & install** [`SwiftShere-v1.6.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.6.apk) (**1.77 MB**) on your Android phone, tablet, or Android TV.
+1. **Download & install** [`SwiftShere-v1.7.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.7.apk) (**1.78 MB**) on your Android phone, tablet, or Android TV.
 2. **Connect to the same Wi-Fi** (or use **Hotspot QR** when completely offline).
 3. Tap **Receive** on the receiving device — or toggle the **SwiftShere Receive** Quick Settings Tile.
 4. Tap **Send Files**, **Send Text / Link**, **Share APKs**, or **Scan QR** on the sending device and watch your transfer fly!
