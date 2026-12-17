@@ -6,13 +6,13 @@
 
 # SwiftShere
 
-### **Send anything over Wi-Fi in seconds. Manage every file like a pro.**
+### **Rebuilt in Aurora Studio 2.0 — Send anything over Wi-Fi in seconds.**
 
 A feather-light (**1.78 MB**) Android app that combines **end-to-end encrypted multi-stream Wi-Fi sharing** with a **dual-tab Pro File Manager, Encrypted ZIP, APK Extractor, and Storage Cleaner** — built for Android phones, tablets, and Android TV.
 
 <p>
-  <a href="https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.7.apk">
-    <img src="https://img.shields.io/badge/Download%20APK-v1.7%20(1.78%20MB)-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download SwiftShere APK" />
+  <a href="https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v2.0.apk">
+    <img src="https://img.shields.io/badge/Download%20APK-v2.0%20(1.78%20MB)-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download SwiftShere APK" />
   </a>
   <a href="https://github.com/shadowblazeFX/SwiftShere/releases">
     <img src="https://img.shields.io/badge/All%20Releases-View%20Downloads-0F172A?style=for-the-badge" alt="All Releases" />
@@ -47,7 +47,7 @@ Most sharing apps are bloated, covered in ads, slow to open, and force you throu
 
 ## Quick Start
 
-1. **Download & install** [`SwiftShere-v1.7.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v1.7.apk) (**1.78 MB**) on your Android phone, tablet, or Android TV.
+1. **Download & install** [`SwiftShere-v2.0.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v2.0.apk) (**1.78 MB**) on your Android phone, tablet, or Android TV.
 2. **Connect to the same Wi-Fi** (or use **Hotspot QR** when completely offline).
 3. Tap **Receive** on the receiving device — or toggle the **SwiftShere Receive** Quick Settings Tile.
 4. Tap **Send Files**, **Send Text / Link**, **Share APKs**, or **Scan QR** on the sending device and watch your transfer fly!
