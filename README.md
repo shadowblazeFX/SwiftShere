@@ -6,13 +6,13 @@
 
 # SwiftShere
 
-### **Rebuilt in v3.1 — Carbon OLED, Nordic Teal & Instant UX — Send anything over Wi-Fi in seconds.**
+### **Rebuilt in v3.2 — Carbon OLED, Nordic Teal & Instant UX — Send anything over Wi-Fi in seconds.**
 
-A feather-light (**1.82 MB**) Android app that combines **end-to-end encrypted multi-stream Wi-Fi sharing** with a **dual-tab Pro File Manager, Encrypted ZIP, APK Extractor, and Storage Cleaner** — built for Android phones, tablets, and Android TV.
+A feather-light (**1.83 MB**) Android app that combines **end-to-end encrypted multi-stream Wi-Fi sharing** with a **dual-tab Pro File Manager, Encrypted ZIP, APK Extractor, and Storage Cleaner** — built for Android phones, tablets, and Android TV.
 
 <p>
-  <a href="https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v3.1.apk">
-    <img src="https://img.shields.io/badge/Download%20APK-v3.1%20(1.78%20MB)-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download SwiftShere APK" />
+  <a href="https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v3.2.apk">
+    <img src="https://img.shields.io/badge/Download%20APK-v3.2%20(1.78%20MB)-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Download SwiftShere APK" />
   </a>
   <a href="https://github.com/shadowblazeFX/SwiftShere/releases">
     <img src="https://img.shields.io/badge/All%20Releases-View%20Downloads-0F172A?style=for-the-badge" alt="All Releases" />
@@ -31,7 +31,7 @@ A feather-light (**1.82 MB**) Android app that combines **end-to-end encrypted m
 
 ## Why People Switch to SwiftShere
 
-Most sharing apps are bloated, covered in ads, slow to open, and force you through five menus just to send a single video. **SwiftShere gives you instant multi-stream Wi-Fi speed, serious privacy, and a complete pro file manager in just 1.82 MB.**
+Most sharing apps are bloated, covered in ads, slow to open, and force you through five menus just to send a single video. **SwiftShere gives you instant multi-stream Wi-Fi speed, serious privacy, and a complete pro file manager in just 1.83 MB.**
 
 | Feature | What You Get |
 | :--- | :--- |
@@ -47,7 +47,7 @@ Most sharing apps are bloated, covered in ads, slow to open, and force you throu
 
 ## Quick Start
 
-1. **Download & install** [`SwiftShere-v3.1.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v3.1.apk) (**1.82 MB**) on your Android phone, tablet, or Android TV.
+1. **Download & install** [`SwiftShere-v3.2.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/latest/download/SwiftShere-v3.2.apk) (**1.83 MB**) on your Android phone, tablet, or Android TV.
 2. **Connect to the same Wi-Fi** (or use **Hotspot QR** when completely offline).
 3. Tap **Receive** on the receiving device — or toggle the **SwiftShere Receive** Quick Settings Tile.
 4. Tap **Send Files**, **Send Text / Link**, **Share APKs**, or **Scan QR** on the sending device and watch your transfer fly!
@@ -62,7 +62,13 @@ Most sharing apps are bloated, covered in ads, slow to open, and force you throu
 </div>
 
 
-### What's New in v3.1
+### What's New in v3.2
 - **Share-In → Instant Transfer Window** (like Send Files to TV): sharing files, links, or text from any app opens the Transfer Window immediately with a live-updating device picker, pinned quick-send target, thumbnail preview strip, QR/Code/Web Link strip, and direct TV link opening.
 - **Direct File Actions in Transfer Window**: open, open with, install APK (with app info), extract/view ZIP (incl. password-protected), move, copy, rename, delete, share, re-send, batch actions, and SHA-256/MD5 properties without jumping into Storage.
 - **Faster Monitor & History**: zero-flicker per-file progress bars, peak speed summary, Send More to Peer, history search bar, 7 filter chips, stats strip, and Clean Missing.
+
+
+### What's New in v3.2
+- **Crash Fix & Stability:** Fixed the launch crash introduced in v3.1 (`scrollTransferWindow` include ID override), eliminated unsafe casts, and added an offline Crash Diagnostics viewer in Settings.
+- **ZArchiver + CX File Explorer Style:** Added a CX Storage Home overview (live storage bars + 3×3 category tiles), compact ZArchiver list rows, a `+` quick-action FAB, and a full archive menu (View, Extract Here, Extract to Folder, Extract To..., Test Integrity, Send, Delete).
+- **Send Files to TV Simplicity + Pro Features:** Bold **SEND / RECEIVE** hero cards with instant nearby devices, plus Scan QR, Code/IP, Web Link, Hotspot QR, Text/URL sending, and direct file actions right from the Transfer Window.
