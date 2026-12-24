@@ -4,22 +4,23 @@
 
 **Fast offline Wi-Fi file sharing, Pro File Manager & Android TV app by ShadowBlazeFX.**
 
-[![Latest Release](https://img.shields.io/badge/release-v5.0-0F766E?style=flat-square)](https://github.com/shadowblazeFX/SwiftShere/releases/tag/v5.0)
-[![APK Size](https://img.shields.io/badge/APK-1.83%20MB-15803D?style=flat-square)](https://github.com/shadowblazeFX/SwiftShere/releases/tag/v5.0)
-[![Offline](https://img.shields.io/badge/privacy-100%25%20offline-0F1419?style=flat-square)](https://github.com/shadowblazeFX/SwiftShere/releases/tag/v5.0)
+[![Latest Release](https://img.shields.io/badge/release-v5.1-0F766E?style=flat-square)](https://github.com/shadowblazeFX/SwiftShere/releases/tag/v5.1)
+[![APK Size](https://img.shields.io/badge/APK-1.85%20MB-15803D?style=flat-square)](https://github.com/shadowblazeFX/SwiftShere/releases/tag/v5.1)
+[![Offline](https://img.shields.io/badge/privacy-100%25%20offline-0F1419?style=flat-square)](https://github.com/shadowblazeFX/SwiftShere/releases/tag/v5.1)
 
-**[Download SwiftShere v5.0 APK (1.83 MB)](https://github.com/shadowblazeFX/SwiftShere/releases/download/v5.0/SwiftShere-v5.0.apk)**
+**[Download SwiftShere v5.1 APK (1.85 MB)](https://github.com/shadowblazeFX/SwiftShere/releases/download/v5.1/SwiftShere-v5.1.apk)**
 
 </div>
 
 ---
 
-### What's New in v5.0 — Less Options, More Features
+### What's New in v5.1 — Clean Transfers, Full-Screen TV Files & Simple Settings
 
-- **Calm 4-section Home:** Sharp **`SEND` / `RECEIVE`** command cards, compact **`Scan QR · Connect · Tools ▾`** bar, Nearby Devices above the fold, and a clean single-tone Storage card.
-- **Unified Smart Tools Sheet (`Tools ▾`):** All 8 pro tools in one clean menu — including **Clipboard Quick-Send**, Send Text/Link, Share Installed App (APK), Code/IP Connect, QR Scan, Hotspot Wi-Fi QR, Storage Cleaner, and Quick Folders.
-- **Collapsible History Tools:** Stats, search, and filter chips tuck neatly behind **`Filter ▾`** on the Transfer tab until you need them.
-- **Executive sharp aesthetic:** Refined alabaster / obsidian + slate-teal palette, strict `2dp–6dp` sharp corners (zero round pills/ovals), unified Settings icon tiles, full ZArchiver + CX File Explorer workspace, and crisp D-Pad focus rings on Android TV.
+- **Transfers-Only Window:** Stripped clutter and option buttons from the Transfers tab so it displays purely active and recent transfers, with a single crisp **Send Files** button pinned at the bottom.
+- **Full-Screen File Manager on Android TV:** Opening Files on TV hides the top bar, left navigation rail, and mini banner for a true edge-to-edge full-screen browser (press remote **Back** to exit).
+- **Adaptive TV & Phone Layout:** Centered `680dp` Settings column and balanced `420dp` × `54dp` Send button with crisp D-Pad focus feedback on Android TV and wide landscape screens; full-width controls on phones.
+- **LocalSend-Style Settings:** Shows only essentials by default (**Save Folder**, **Quick Save**, **Theme**, **Device Type**) and hides security, PIN, port, network, and file-manager options behind a collapsible **Advanced Settings** section.
+- **Sharp Executive Design:** Refined alabaster / obsidian + slate-teal palette with strict `0dp–6dp` sharp corners (zero round pills or ovals).
 
 ### Privacy & Security
 
@@ -30,7 +31,7 @@
 
 ### Releases
 
-- Latest universal APK: [`SwiftShere-v5.0.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/tag/v5.0) (`1.83 MB`, Android 7.0+)
-- SHA-256: `ccb463b11efe26e166e36a1d0fab732e6cfc9470211267025c3484d886c90c89`
+- Latest universal APK: [`SwiftShere-v5.1.apk`](https://github.com/shadowblazeFX/SwiftShere/releases/tag/v5.1) (`1.85 MB`, Android 7.0+)
+- SHA-256: `5821e9e2463ba9507ae08951fde76283a413b83c2c0faf499d152ec3676b375e`
 
 *Built by ShadowBlazeFX.*
